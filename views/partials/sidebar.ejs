@@ -1,0 +1,41 @@
+<div class="sidebar d-flex flex-column p-0" style="width:250px; min-height:100vh; background: linear-gradient(180deg,#1a237e,#283593); position:fixed; top:0; left:0; z-index:100;">
+  <div class="p-4 border-bottom border-primary">
+    <h5 class="text-white fw-bold mb-0"><i class="bi bi-shield-lock me-2"></i>Admin Panel</h5>
+    <small class="text-white-50">Welcome, <%= admin ? admin.username : 'Admin' %></small>
+  </div>
+  <nav class="flex-grow-1 py-3">
+    <a href="/admin/dashboard" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-speedometer2 me-3"></i>Dashboard
+    </a>
+    <a href="/admin/highlights" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-star me-3"></i>Highlights
+    </a>
+    <a href="/admin/events" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-calendar-event me-3"></i>Events
+    </a>
+    <a href="/admin/activities" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-lightning me-3"></i>Activities
+    </a>
+    <a href="/admin/contests" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-trophy me-3"></i>Contests
+    </a>
+    <a href="/admin/members" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-people me-3"></i>Club Members
+    </a>
+    <a href="/admin/gallery" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-images me-3"></i>Gallery
+    </a>
+    <a href="/admin/calendar" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-calendar3 me-3"></i>Calendar
+    </a>
+    <a href="/admin/registrations" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-person-check me-3"></i>Registrations
+    </a>
+    <a href="/admin/event-registrations" class="sidebar-link d-flex align-items-center px-4 py-2 text-white text-decoration-none">
+      <i class="bi bi-ticket-perforated me-3"></i>Event Registrations
+    </a>
+  </nav>
+  <div class="p-3 border-top border-primary">
+    <a href="/admin/logout" class="btn btn-danger w-100"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - CTPG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #1a237e, #283593, #7b1fa2); min-height:100vh;">
+  <div class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+    <div class="card border-0 shadow-xl rounded-4 overflow-hidden" style="max-width:420px; width:100%;">
+      <div class="card-header text-white text-center py-4 border-0" style="background: linear-gradient(135deg,#0d47a1,#1a237e);">
+        <i class="bi bi-shield-lock-fill display-4 mb-2"></i>
+        <h4 class="fw-bold mb-0">Admin Portal</h4>
+        <small class="text-white-50">CTPG Department</small>
+      </div>
+      <div class="card-body p-4">
+        <%- include('../partials/flash') %>
+        <form action="/admin/login" method="POST">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+              <input type="text" name="username" class="form-control" placeholder="admin" required autofocus>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Dashboard
+          </button>
+        </form>
+        <p class="text-center mt-3 mb-0"><a href="/" class="text-decoration-none text-muted"><i class="bi bi-house me-1"></i>Back to Website</a></p>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

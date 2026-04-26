@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTPG Association — Kongu Engineering College</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<%- include('partials/navbar') %>
+
+<!-- Flash Messages -->
+<% if ((success_msg && success_msg.length > 0) || (error_msg && error_msg.length > 0)) { %>
+<div class="flash-container">
+  <% if (success_msg && success_msg.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show shadow-lg rounded-3" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i><%= success_msg %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <% } %>
+  <% if (error_msg && error_msg.length > 0) { %>
+  <div class="alert alert-danger alert-dismissible fade show shadow-lg rounded-3" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error_msg %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <% } %>
+</div>
+<% } %>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║       HERO SECTION           ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="hero-section" id="home">
+  <!-- Left: Department Image -->
+  <div class="hero-image-side">
+    <img src="/images/ach4.jpeg"
+         alt="CTPG Department" loading="eager">
+    <div class="hero-image-overlay">
+      <div>
+        <div class="hero-badge"><i class="bi bi-mortarboard me-1"></i> CTPG Association</div>
+        <h1 class="hero-image-title">Innovate.<br>Learn. Excel.</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Mission & Vision -->
+  <div class="hero-content-side">
+    <div class="hero-glass-card">
+      <p class="hero-mv-label"><i class="bi bi-bullseye me-1"></i>Our Mission</p>
+      <p class="hero-mv-text">To foster innovation and excellence in computer technology by empowering students with industry-relevant skills, collaborative learning, and real-world problem-solving capabilities.</p>
+      <hr class="hero-mv-divider">
+      <p class="hero-mv-label"><i class="bi bi-eye me-1"></i>Our Vision</p>
+      <p class="hero-mv-text">To be a premier department that produces globally competent engineers who lead technological advancements and contribute meaningfully to society.</p>
+      <hr class="hero-mv-divider">
+      <div class="d-flex gap-3 flex-wrap mt-3">
+        <a href="/#events" class="btn-kongu-primary">
+          <i class="bi bi-calendar-event"></i> Explore Events
+        </a>
+        <a href="/club-members" class="btn-kongu-outline">
+          <i class="bi bi-people"></i> Meet the Team
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║     HIGHLIGHTS SECTION       ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section id="highlights" class="hpy-5 bg-light mt-5">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Department</span>
+      <h2 class="section-title">Highlights</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <% if (highlights && highlights.length > 0) { %>
+    <div id="highlightsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-indicators mb-4">
+        <% highlights.forEach((h, i) => { %>
+        <button type="button" data-bs-target="#highlightsCarousel"
+          data-bs-slide-to="<%= i %>"
+          class="<%= i === 0 ? 'active' : '' %>"
+          aria-label="Slide <%= i+1 %>"></button>
+        <% }) %>
+      </div>
+
+      <div class="carousel-inner">
+        <% highlights.forEach((h, i) => { %>
+        <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+          <div class="row justify-content-center g-4 px-lg-5">
+            <% // Show current + 2 neighboring items %>
+            <% const visibleHighlights = highlights.slice(i, i + 3).concat(highlights.slice(0, Math.max(0, (i+3) - highlights.length))).slice(0,3); %>
+            <% visibleHighlights.forEach(function(vh) { %>
+            <div class="col-lg-4 col-md-6">
+              <div class="highlight-card">
+                <% if (vh.image) { %>
+                <img src="<%= vh.image %>" alt="<%= vh.title %>" class="highlight-card-img">
+                <% } else { %>
+                <div class="highlight-card-img-placeholder">
+                  <i class="bi bi-star-fill text-white" style="font-size:3rem;opacity:0.4;"></i>
+                </div>
+                <% } %>
+                <div class="highlight-card-body">
+                  <h5 class="highlight-card-title"><%= vh.title %></h5>
+                  <p class="highlight-card-text"><%= vh.description %></p>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#highlightsCarousel" data-bs-slide="prev">
+        <i class="bi bi-chevron-left text-white fs-5"></i>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#highlightsCarousel" data-bs-slide="next">
+        <i class="bi bi-chevron-right text-white fs-5"></i>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <i class="bi bi-star text-white"></i>
+      <p class="text-white opacity-75">No highlights yet. Check back soon!</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║       EVENTS SECTION         ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section id="events" class="events-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Upcoming</span>
+      <h2 class="section-title">Events</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <% if (events && events.length > 0) { %>
+    <div class="row g-4">
+      <% events.forEach(function(event) { %>
+      <div class="col-lg-4 col-md-6">
+        <div class="event-card">
+          <div class="event-card-header">
+            <div class="event-date-badge">
+              <div class="event-date-day"><%= new Date(event.date).getDate() %></div>
+              <div class="event-date-month"><%= new Date(event.date).toLocaleString('default',{month:'short'}) %></div>
+            </div>
+            <h5 class="event-title"><%= event.title %></h5>
+          </div>
+          <div class="event-card-body">
+            <% if (event.venue) { %>
+            <div class="event-meta"><i class="bi bi-geo-alt-fill"></i> <%= event.venue %></div>
+            <% } %>
+            <% if (event.time) { %>
+            <div class="event-meta"><i class="bi bi-clock-fill"></i> <%= event.time %></div>
+            <% } %>
+            <p class="event-desc mt-2"><%= event.description %></p>
+            <% if (event.registrationEnabled) { %>
+            <button class="btn-register-event"
+              data-bs-toggle="modal"
+              data-bs-target="#eventRegModal"
+              data-event-id="<%= event._id %>"
+              data-event-title="<%= event.title %>">
+              <i class="bi bi-pencil-square"></i> Register Now
+            </button>
+            <% } else { %>
+            <span class="text-muted small"><i class="bi bi-info-circle me-1"></i>Registration not open yet</span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <i class="bi bi-calendar-x"></i>
+      <p>No upcoming events at this time. Check back soon!</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║      CALENDAR SECTION        ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section id="calendar" class="calendar-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Academic</span>
+      <h2 class="section-title">Calendar</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <% if (calendarEvents && calendarEvents.length > 0) { %>
+    <div class="row g-3">
+      <% calendarEvents.forEach(function(cal) { %>
+      <div class="col-lg-6">
+        <div class="calendar-item">
+          <div class="calendar-date-box">
+            <div class="c-day"><%= new Date(cal.date).getDate() %></div>
+            <div class="c-month"><%= new Date(cal.date).toLocaleString('default',{month:'short'}) %></div>
+          </div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="calendar-item-title"><%= cal.title %></span>
+              <span class="calendar-type-badge
+                <% if(cal.type==='Event') { %>badge-event<% } %>
+                <% if(cal.type==='Contest') { %>badge-contest<% } %>
+                <% if(cal.type==='Holiday') { %>badge-holiday<% } %>
+                <% if(cal.type==='Activity') { %>badge-activity<% } %>
+              "><%= cal.type %></span>
+            </div>
+            <% if (cal.description) { %>
+            <small class="text-muted"><%= cal.description %></small>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <i class="bi bi-calendar3"></i>
+      <p>No calendar events yet.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║      GALLERIES SECTION       ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section id="galleries" class="galleries-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Photo</span>
+      <h2 class="section-title">Galleries</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <% if (galleries && galleries.length > 0) { %>
+    <div class="gallery-grid">
+      <% galleries.forEach(function(gal) { %>
+      <div class="gallery-item">
+        <img src="<%= gal.image %>" alt="<%= gal.title || 'Gallery Image' %>" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span><%= gal.title || '' %></span>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/galleries" class="btn-kongu-primary">
+        <i class="bi bi-images"></i> View Full Gallery
+      </a>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <i class="bi bi-images"></i>
+      <p>No gallery images yet.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║     CLUB MEMBERS SECTION     ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section id="members" class="members-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Our Team</span>
+      <h2 class="section-title">Club Members</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <% if (members && members.length > 0) { %>
+    <div class="row g-4">
+      <% members.forEach(function(member) { %>
+      <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="member-card">
+          <div class="member-card-top">
+            <div class="member-avatar-wrap">
+              <% if (member.photo) { %>
+              <img src="<%= member.photo %>" alt="<%= member.name %>" class="member-avatar">
+              <% } else { %>
+              <div class="member-avatar-initial"><%= member.name.charAt(0).toUpperCase() %></div>
+              <% } %>
+            </div>
+          </div>
+          <div class="member-card-body">
+            <h6 class="member-name"><%= member.name %></h6>
+            <span class="member-role-badge"><%= member.role %></span>
+            <% if (member.department) { %>
+            <div class="member-info"><i class="bi bi-building"></i><%= member.department %></div>
+            <% } %>
+            <% if (member.year) { %>
+            <div class="member-info"><i class="bi bi-mortarboard"></i>Year <%= member.year %></div>
+            <% } %>
+            <% if (member.email) { %>
+            <div class="member-info"><i class="bi bi-envelope"></i><%= member.email %></div>
+            <% } %>
+            <% if (member.linkedin) { %>
+            <a href="<%= member.linkedin %>" target="_blank" class="btn-linkedin">
+              <i class="bi bi-linkedin"></i> LinkedIn
+            </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% if (members.length >= 8) { %>
+    <div class="text-center mt-4">
+      <a href="/club-members" class="btn-kongu-primary">
+        <i class="bi bi-people"></i> View All Members
+      </a>
+    </div>
+    <% } %>
+    <% } else { %>
+    <div class="empty-state">
+      <i class="bi bi-people"></i>
+      <p>No club members added yet.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║   EVENT REGISTRATION MODAL   ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<div class="modal fade" id="eventRegModal" tabindex="-1" aria-labelledby="eventRegModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="eventRegModalLabel">
+          <i class="bi bi-pencil-square me-2"></i>Register for Event
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/event-register" method="POST" id="eventRegForm">
+          <input type="hidden" name="eventId" id="modalEventId">
+          <input type="hidden" name="eventTitle" id="modalEventTitle">
+
+          <div id="eventNameDisplay" class="alert alert-primary py-2 mb-3 small fw-semibold rounded-3"></div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Full Name *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Email Address *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Phone Number *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-phone"></i></span>
+              <input type="tel" name="phone" class="form-control" placeholder="Enter your phone number" required>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-semibold small">Department *</label>
+              <select name="department" class="form-select" required>
+                <option value="">Select</option>
+                <option>CSE</option>
+                <option>IT</option>
+                <option>ECE</option>
+                <option>EEE</option>
+                <option>MECH</option>
+                <option>CIVIL</option>
+                <option>MBA</option>
+                <option>MCA</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold small">Year *</label>
+              <select name="year" class="form-select" required>
+                <option value="">Select</option>
+                <option>I Year</option>
+                <option>II Year</option>
+                <option>III Year</option>
+                <option>IV Year</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-kongu-primary w-100 justify-content-center py-2">
+            <i class="bi bi-check2-circle"></i> Confirm Registration
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Pass event data to modal
+  document.querySelectorAll('[data-bs-target="#eventRegModal"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var eventId = this.dataset.eventId;
+      var eventTitle = this.dataset.eventTitle;
+      document.getElementById('modalEventId').value = eventId;
+      document.getElementById('modalEventTitle').value = eventTitle;
+      document.getElementById('eventNameDisplay').textContent = '📅 ' + eventTitle;
+    });
+  });
+
+  // Active nav link
+  var currentPath = window.location.pathname;
+  document.querySelectorAll('.main-navbar .nav-link').forEach(function(link) {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>
