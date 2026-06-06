@@ -1,0 +1,14 @@
+cd ctpg
+npm install
+npm start              # Creates admin: admin / admin@123
+npm run dev
+# or
+nodemon server.js
+
+
+http://localhost:3000
+http://localhost:3000/admin/login
+http://localhost:3000/admin/dashboard
+
+username:admin
+password:admin123
